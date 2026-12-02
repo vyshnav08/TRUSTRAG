@@ -20,19 +20,49 @@ TRUSTRAG explores an evidence-aware workflow that makes support and uncertainty 
 
 ## 3. System architecture
 
+TRUSTRAG is structured around two connected paths: an offline document-indexing path and an online question-answering path. Retrieved evidence is carried through answer generation and checked before the response is presented with source references and uncertainty information.
+
 ```mermaid
 flowchart TD
-    A[Document collection] --> B[Parse and chunk]
-    B --> C[Index and embed]
-    D[User question] --> E[Retriever]
-    C --> E
-    E --> F[Evidence selection]
-    F --> G[Answer generation]
-    F --> H[Evidence and conflict checks]
-    G --> I[Claim-to-source validation]
-    H --> I
-    I --> J[Answer with citations and confidence notes]
+    subgraph Indexing["1. Document ingestion and indexing"]
+        A[Source documents] --> B[Document parser]
+        B --> C[Cleaning and chunking]
+        C --> D[Embedding generation]
+        D --> E[Vector index and metadata store]
+    end
+    subgraph Query["2. Query and retrieval"]
+        F[User question] --> G[Query processing]
+        G --> H[Retriever]
+        E --> H
+        H --> I[Ranked evidence passages]
+        I --> J[Context and evidence selection]
+    end
+    subgraph Verification["3. Generation and verification"]
+        J --> K[Context-grounded answer generation]
+        J --> L[Source conflict analysis]
+        K --> M[Claim and citation validation]
+        L --> M
+        M --> N{Evidence sufficient?}
+    end
+    subgraph Response["4. Response layer"]
+        N -->|Yes| O[Answer with citations]
+        N -->|No| P[Uncertainty or abstention response]
+        O --> Q[User-facing interface]
+        P --> Q
+    end
 ```
+
+**Architectural layers**
+
+1. **Ingestion layer:** Reads source documents and extracts text and associated metadata.
+2. **Preparation layer:** Cleans and divides documents into retrievable chunks while preserving source references.
+3. **Indexing layer:** Generates embeddings and stores vectors alongside document metadata.
+4. **Retrieval layer:** Processes a user query and selects relevant passages from the index.
+5. **Generation layer:** Produces a response using the selected evidence as context.
+6. **Verification layer:** Checks citation references, assesses claim-to-evidence support, and identifies potential source conflicts.
+7. **Response layer:** Returns a cited answer when evidence is adequate or communicates uncertainty when it is not.
+
+**Data flow:** Documents are indexed before queries arrive. At query time, retrieved passages are passed to generation and verification. The final response includes source references and an explicit insufficient-evidence outcome where appropriate.
 
 ## 4. Core components
 
