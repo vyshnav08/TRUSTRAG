@@ -24,31 +24,30 @@ TRUSTRAG is structured around two connected paths: an offline document-indexing 
 
 ```mermaid
 flowchart TD
-    subgraph Indexing["1. Document ingestion and indexing"]
-        A[Source documents] --> B[Document parser]
-        B --> C[Cleaning and chunking]
-        C --> D[Embedding generation]
-        D --> E[Vector index and metadata store]
+    subgraph Index["DOCUMENT INDEXING"]
+        A[Source files] --> B[Parse documents]
+        B --> C[Clean and chunk]
+        C --> D[Create embeddings]
+        D --> E[Vector index]
     end
-    subgraph Query["2. Query and retrieval"]
-        F[User question] --> G[Query processing]
-        G --> H[Retriever]
+    subgraph Retrieve["QUESTION RETRIEVAL"]
+        F[User query] --> G[Process query]
+        G --> H[Retrieve passages]
         E --> H
-        H --> I[Ranked evidence passages]
-        I --> J[Context and evidence selection]
+        H --> I[Select evidence]
     end
-    subgraph Verification["3. Generation and verification"]
-        J --> K[Context-grounded answer generation]
-        J --> L[Source conflict analysis]
-        K --> M[Claim and citation validation]
-        L --> M
-        M --> N{Evidence sufficient?}
+    subgraph Verify["ANSWER VERIFICATION"]
+        I --> J[Generate answer]
+        I --> K[Check source conflicts]
+        J --> L[Validate claims]
+        K --> L
+        L --> M{Evidence enough?}
     end
-    subgraph Response["4. Response layer"]
-        N -->|Yes| O[Answer with citations]
-        N -->|No| P[Uncertainty or abstention response]
-        O --> Q[User-facing interface]
-        P --> Q
+    subgraph Output["RESPONSE"]
+        M -->|Yes| N[Cited answer]
+        M -->|No| O[Abstain]
+        N --> P[User interface]
+        O --> P
     end
 ```
 
