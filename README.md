@@ -1,9 +1,8 @@
 # TRUSTRAG
 ### Evidence-Grounded Retrieval-Augmented Generation
 
-> A proof-of-concept that explores how a RAG system can make answers easier to verify by checking evidence, citations, and conflicting sources.
+> An evidence-grounded retrieval-augmented generation system focused on citation verification, source-conflict analysis, and uncertainty handling.
 
-**Status:** In design · Proof of concept planned
 
 ## 1. Problem
 
@@ -19,7 +18,7 @@ TRUSTRAG explores an evidence-aware workflow that makes support and uncertainty 
 - Identify possible conflicts between sources.
 - Communicate uncertainty and abstain when evidence is inadequate.
 
-## 3. Proposed architecture
+## 3. System architecture
 
 ```mermaid
 flowchart TD
@@ -35,7 +34,7 @@ flowchart TD
     I --> J[Answer with citations and confidence notes]
 ```
 
-## 4. Planned proof-of-concept features
+## 4. Core components
 
 | Component | Responsibility |
 |---|---|
@@ -46,13 +45,13 @@ flowchart TD
 | Conflict analyser | Surface potentially inconsistent source statements |
 | Abstention logic | Return an insufficient-evidence response when support is weak |
 
-## 5. Evaluation plan
+## 5. Evaluation methodology
 
 The prototype will use a small, documented document collection and a set of questions with manually reviewed evidence. Evaluation will examine retrieval relevance, citation correctness, answer support, conflict handling, and appropriate abstention.
 
 The evaluation will distinguish citation presence from actual claim support. No accuracy or reliability results are claimed before testing.
 
-## 6. Proposed technology
+## 6. Technology stack
 
 - Python
 - A lightweight RAG framework or direct implementation
@@ -77,9 +76,6 @@ Specific model and indexing choices will be documented when selected.
 
 TRUSTRAG is an experimental assistant workflow, not a guarantee of factual correctness. Citation validation can confirm that a source was retrieved, but semantic support still requires careful evaluation. Outputs should be checked against original documents in high-stakes settings.
 
-## 9. Current state
-
-This repository currently documents the design and intended proof of concept. Implementation, demonstrations, and measured evaluation are pending.
 
 ---
 *Exploring verifiability and uncertainty in retrieval-augmented language systems.*
