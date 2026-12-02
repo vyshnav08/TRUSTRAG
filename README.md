@@ -72,10 +72,11 @@ Specific model and indexing choices will be documented when selected.
 - [ ] Implement insufficient-evidence responses
 - [ ] Evaluate and document failure cases
 
-## 8. Scope and limitations
+## 8. Scope and design boundaries
 
-TRUSTRAG is an experimental assistant workflow, not a guarantee of factual correctness. Citation validation can confirm that a source was retrieved, but semantic support still requires careful evaluation. Outputs should be checked against original documents in high-stakes settings.
+TRUSTRAG focuses on question answering over a defined collection of documents. Its workflow covers document processing, retrieval, evidence selection, answer generation, citation checks, source-conflict indications, and responses when retrieved evidence is insufficient.
 
+The system does not guarantee that generated statements are true or that a citation semantically supports every claim. Retrieval quality depends on document quality, chunking, indexing, and query formulation. Source conflicts and ambiguous passages may require human interpretation, so outputs should be verified against original documents before being used for consequential decisions.
 
 ---
 *Exploring verifiability and uncertainty in retrieval-augmented language systems.*
